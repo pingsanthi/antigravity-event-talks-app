@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigQuery Release Notes Tracker</title>
+    <meta name="description" content="A premium dashboard for tracking and sharing Google Cloud BigQuery release notes and updates.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="url(#logo-grad-1)"/>
+                    <path d="M2 17L12 22L22 17M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs>
+                        <linearGradient id="logo-grad-1" x1="2" y1="2" x2="22" y2="12" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#3b82f6"/>
+                            <stop offset="1" stop-color="#8b5cf6"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <div class="brand-text">
+                    <h1>BigQuery</h1>
+                    <span>Release Notes</span>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" id="nav-dashboard">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4zM14 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2v-4z"/>
+                    </svg>
+                    Dashboard
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>v1.0.0</p>
+                <a href="https://docs.cloud.google.com/feeds/bigquery-release-notes.xml" target="_blank" rel="noopener noreferrer" class="feed-link">
+                    <svg class="icon-sm" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                    </svg>
+                    Original Feed
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header Section -->
+            <header class="header">
+                <div class="header-title-wrapper">
+                    <h2>Updates Dashboard</h2>
+                    <p class="subtitle">Monitor, filter, and share the latest BigQuery developments.</p>
+                </div>
+                <button id="btn-refresh" class="btn btn-primary" title="Fetch latest updates">
+                    <svg id="refresh-icon" class="icon-md" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.253 8H18"/>
+                    </svg>
+                    <span>Refresh Feed</span>
+                </button>
+            </header>
+
+            <!-- Stats Grid -->
+            <section class="stats-grid">
+                <div class="stat-card" id="stat-total">
+                    <div class="stat-icon-wrapper blue">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Total Notes</h3>
+                        <p class="stat-value" id="val-total">-</p>
+                    </div>
+                </div>
+                <div class="stat-card" id="stat-features">
+                    <div class="stat-icon-wrapper cyan">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Features</h3>
+                        <p class="stat-value" id="val-features">-</p>
+                    </div>
+                </div>
+                <div class="stat-card" id="stat-issues">
+                    <div class="stat-icon-wrapper orange">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Issues</h3>
+                        <p class="stat-value" id="val-issues">-</p>
+                    </div>
+                </div>
+                <div class="stat-card" id="stat-breaking">
+                    <div class="stat-icon-wrapper red">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Breaking</h3>
+                        <p class="stat-value" id="val-breaking">-</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Filters and Search Bar -->
+            <section class="controls-panel">
+                <div class="search-box">
+                    <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                    <input type="text" id="search-input" placeholder="Search keywords (e.g. Gemini, external, CDC)...">
+                </div>
+                <div class="category-filters" id="filters-container">
+                    <button class="filter-chip active" data-category="all">All Updates</button>
+                    <button class="filter-chip" data-category="Feature">Features</button>
+                    <button class="filter-chip" data-category="Issue">Issues</button>
+                    <button class="filter-chip" data-category="Change">Changes</button>
+                    <button class="filter-chip" data-category="Breaking">Breaking</button>
+                    <button class="filter-chip" data-category="Announcement">Announcements</button>
+                    <button class="filter-chip" data-category="Notice">Notices</button>
+                </div>
+            </section>
+
+            <!-- Workspace Layout (Two Columns: Cards list + Details View) -->
+            <section class="workspace-grid">
+                <!-- Cards List Column -->
+                <div class="cards-column">
+                    <div class="column-header">
+                        <span id="txt-results-count">Showing - updates</span>
+                        <div class="sort-selector">
+                            <span>Sort:</span>
+                            <select id="select-sort">
+                                <option value="newest">Newest First</option>
+                                <option value="oldest">Oldest First</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="cards-list" id="cards-list-container">
+                        <!-- Loading State -->
+                        <div class="loading-state">
+                            <div class="spinner"></div>
+                            <p>Loading BigQuery updates...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed View Column -->
+                <div class="details-column" id="details-column-container">
+                    <div class="details-empty-state">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"/>
+                        </svg>
+                        <h3>No Update Selected</h3>
+                        <p>Select any release note card from the list on the left to read full details and share on Twitter.</p>
+                    </div>
+                    
+                    <div class="details-card hidden" id="details-card-viewer">
+                        <div class="details-header">
+                            <div class="details-meta">
+                                <span class="badge" id="detail-badge">Feature</span>
+                                <span class="date-text" id="detail-date">June 15, 2026</span>
+                            </div>
+                            <h3 class="details-title" id="detail-title">Feature Update</h3>
+                        </div>
+                        
+                        <div class="details-body" id="detail-body-content">
+                            <!-- Injected content goes here -->
+                        </div>
+
+                        <div class="details-footer">
+                            <div class="share-box">
+                                <div class="tweet-composer-preview">
+                                    <span class="preview-label">Tweet Preview:</span>
+                                    <div class="tweet-text" id="tweet-preview-text">
+                                        Loading preview...
+                                    </div>
+                                    <div class="tweet-meta">
+                                        <span class="char-counter" id="tweet-char-counter">0 / 280</span>
+                                    </div>
+                                </div>
+                                <div class="share-actions">
+                                    <button class="btn btn-secondary" id="btn-copy-text" title="Copy tweet text">
+                                        <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+                                        </svg>
+                                        Copy Text
+                                    </button>
+                                    <button class="btn btn-x" id="btn-tweet-share">
+                                        <svg class="icon-sm fill-current" viewBox="0 0 24 24">
+                                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                                        </svg>
+                                        Tweet Update
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden">
+        <span id="toast-message">Message copied!</span>
+    </div>
+</body>
+</html>
